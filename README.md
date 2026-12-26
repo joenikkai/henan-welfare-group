@@ -15,7 +15,7 @@ This is a project demonstrating cleansing data in jupyter notebook. The techniqu
 ## requirements
 
 - [ ] [python](https://python.org/downloads)
-- [ ] [vscode](https://code.visualstudio.com/Download) or an equivalent
+- [ ] [vscode*](https://code.visualstudio.com/Download) or an equivalent
 - [ ] [jupyter notebook](https://jupyter.org/install)
 
 ## disclaimer
