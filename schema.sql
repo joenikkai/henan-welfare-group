@@ -1,36 +1,47 @@
--- SQLite. Money is stored as integers: shillings * 10_000 (CURRENCY_SCALE).
+-- SQLite. Matches the INSERTs in the notebook. Money = shillings * 10_000.
 PRAGMA foreign_keys = ON;
 
-CREATE TABLE member (
-    id          TEXT PRIMARY KEY,          -- uuid5 of the normalized name
-    name        TEXT NOT NULL,
-    national_id TEXT UNIQUE,
-    gender      TEXT,
-    phone       TEXT
+CREATE TABLE roles (
+    role_uuid TEXT PRIMARY KEY,
+    role_name TEXT NOT NULL UNIQUE
 );
 
-CREATE TABLE entry (                        -- monthly sheets, one row per amount
-    member_id    TEXT NOT NULL REFERENCES member(id),
-    meeting_date TEXT NOT NULL,
-    category     TEXT NOT NULL CHECK (category IN ('contribution','fine','death_unnumbered',
-                 'death_1','death_2','death_3','death_4','death_5','previous_balance')),
-    amount       INTEGER NOT NULL,
-    via          TEXT,
-    PRIMARY KEY (member_id, meeting_date, category)
+CREATE TABLE members (
+    member_uuid  TEXT PRIMARY KEY,
+    national_id  TEXT UNIQUE,
+    member_name  TEXT NOT NULL,
+    phone_number TEXT,
+    gender       TEXT
 );
 
-CREATE TABLE attendance (
-    member_id    TEXT NOT NULL REFERENCES member(id),
-    meeting_date TEXT NOT NULL,
-    status       TEXT NOT NULL CHECK (status IN ('P','A','AP')),
-    PRIMARY KEY (member_id, meeting_date)
+CREATE TABLE meetings (
+    meeting_uuid  TEXT PRIMARY KEY,
+    meeting_index TEXT NOT NULL UNIQUE,
+    meeting_name  TEXT NOT NULL,
+    meeting_date  TEXT NOT NULL
 );
 
-CREATE TABLE arrear (
-    member_id TEXT NOT NULL REFERENCES member(id),
-    period    TEXT NOT NULL,               -- e.g. '2025-2026'
-    kind      TEXT NOT NULL CHECK (kind IN ('owed','paid')),
-    item      TEXT NOT NULL,
-    amount    INTEGER NOT NULL,
-    PRIMARY KEY (member_id, period, kind, item)
+CREATE TABLE attendances (
+    attendance_uuid   TEXT PRIMARY KEY,
+    member_uuid       TEXT NOT NULL REFERENCES members,
+    meeting_uuid      TEXT NOT NULL REFERENCES meetings,
+    attendance_status TEXT NOT NULL,
+    UNIQUE (member_uuid, meeting_uuid)
+);
+
+CREATE TABLE donations (
+    donation_uuid          TEXT PRIMARY KEY,
+    request_date           TEXT NOT NULL,
+    requesting_member_uuid TEXT NOT NULL REFERENCES members,
+    donation_name          TEXT NOT NULL
+);
+
+CREATE TABLE transactions (
+    transaction_uuid   TEXT PRIMARY KEY,
+    transaction_type   TEXT NOT NULL CHECK (transaction_type IN ('monthly','benevolence','arrears','fines')),
+    amount_transacted  INTEGER NOT NULL CHECK (typeof(amount_transacted) = 'integer'),
+    transaction_status TEXT NOT NULL,
+    transaction_date   TEXT NOT NULL,
+    member_uuid        TEXT NOT NULL REFERENCES members,
+    donation_uuid      TEXT REFERENCES donations
 );
