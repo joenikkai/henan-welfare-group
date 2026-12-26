@@ -2,3 +2,5 @@
 answer_key.csv
 csv/
 sql/
+.venv/
+__pycache__/
