@@ -2,6 +2,10 @@
 
 This is a project demonstrating cleansing data in jupyter notebook. The techniques here might not me reusable but anyone can deduce what i was trying to do.
 
+## goal
+
+The goal is to generate a relational insert script that can be used to seed data and help henan migrate to software book keeping.
+
 ## assumptions
 
 **the assumptions are listed below as:**
