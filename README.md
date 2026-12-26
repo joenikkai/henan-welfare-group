@@ -20,4 +20,5 @@ This is a project demonstrating cleansing data in jupyter notebook. The techniqu
 
 ## disclaimer
 
+The final script is generated from the notebook.
 The data used here is randomly generated and does not represent any real identity. In any case an identity can be derived from this data is a coincidence and a side effect of randomness.
