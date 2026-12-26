@@ -12,6 +12,11 @@ This is a project demonstrating cleansing data in jupyter notebook. The techniqu
 - `Henan welfare` can own and control assets
 - `Henan Welfare` can do business with the assets it controls.
 
+## requirements
+
+- [ ] [python](https://python.org/downloads)
+- [ ] [vscode](https://code.visualstudio.com/Download) or an equivalent
+- [ ] [jupyter notebook](https://jupyter.org/install)
 
 ## disclaimer
 
