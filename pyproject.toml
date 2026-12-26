@@ -4,4 +4,7 @@ version = "0.1.0"
 description = "This is a project demonstrating cleansing data in jupyter notebook. The techniques here might not me reusable but anyone can deduce what i was trying to do."
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "jupyter>=1.1.1",
+    "notebook>=7.7.0",
+]
